@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050505" />
+    <title>Golf Stats</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="styles.css?v=24" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <p class="eyebrow">Golf Stats</p>
+          <h1 id="pageTitle">Current Round Stats</h1>
+        </div>
+        <button class="new-round-button" id="newRoundButton" type="button">
+          <span aria-hidden="true">+</span>
+          New Round
+        </button>
+      </header>
+
+      <nav class="app-menu" id="appMenu" aria-label="Main menu">
+        <button class="active" type="button" data-page-target="current">Current Round Stats</button>
+        <button type="button" data-page-target="yearly">Yearly Stats</button>
+      </nav>
+
+      <section class="page active" data-page="current" aria-label="Current Round Stats">
+        <section class="round-card" aria-label="Round details">
+          <label>
+            Course
+            <input id="courseInput" type="text" autocomplete="off" placeholder="Course name" />
+          </label>
+          <label class="date-field">
+            Date
+            <input id="dateInput" type="date" />
+          </label>
+          <label class="length-field">
+            Holes
+            <select id="roundLengthInput">
+              <option value="9">9</option>
+              <option value="18" selected>18</option>
+            </select>
+          </label>
+        </section>
+        <div class="course-search-panel" aria-live="polite">
+          <p id="courseSearchStatus">Type at least 3 letters to search real courses.</p>
+          <div id="courseResults" class="course-results"></div>
+        </div>
+
+        <section class="assist-panel" aria-label="Aim Assist">
+          <div class="panel-title">
+            <h2>Aim Assist</h2>
+          </div>
+          <div class="assist-controls">
+            <label>
+              Handicap
+              <select id="handicapInput">
+                <option value="">Select handicap</option>
+              </select>
+            </label>
+            <label>
+              Club
+              <select id="clubSelect">
+                <option value="driver">Driver</option>
+                <option value="3wood">3 Wood</option>
+                <option value="5wood">5 Wood</option>
+                <option value="hybrid">Hybrid</option>
+                <option value="4iron">4 Iron</option>
+                <option value="5iron">5 Iron</option>
+                <option value="6iron">6 Iron</option>
+                <option value="7iron">7 Iron</option>
+                <option value="8iron">8 Iron</option>
+                <option value="9iron">9 Iron</option>
+                <option value="pw">PW</option>
+                <option value="gw">GW</option>
+                <option value="sw">SW</option>
+                <option value="lw">LW</option>
+              </select>
+            </label>
+          </div>
+          <div class="assist-output">
+            <article>
+              <span>Estimated Dispersion</span>
+              <strong id="dispersionSides">33 yd left/right</strong>
+              <small id="dispersionTotal">65 yd total</small>
+            </article>
+            <article>
+              <span>Aiming Note</span>
+              <strong id="aimingBuffer">33 yd</strong>
+              <small id="aimingNote">Favor targets with this much room from major trouble.</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="summary-grid" aria-label="Round summary">
+          <article>
+            <span>Greens in Regulation</span>
+            <strong id="girSummary">0/18</strong>
+            <small id="girPercent">0%</small>
+          </article>
+          <article>
+            <span>Fairways Hit</span>
+            <strong id="fairwaySummary">0/14</strong>
+            <small id="fairwayPercent">0%</small>
+          </article>
+          <article>
+            <span>Up &amp; Down</span>
+            <strong id="upDownSummary">0/0</strong>
+            <small id="upDownPercent">0%</small>
+          </article>
+          <article>
+            <span>Total Putts</span>
+            <strong id="puttsSummary">0</strong>
+            <small id="puttsAverage">0.0 avg</small>
+          </article>
+          <article>
+            <span>Score</span>
+            <strong id="scoreSummary">0</strong>
+            <small id="scoreDetail">Through 0</small>
+          </article>
+        </section>
+
+        <section class="toolbar" aria-label="Round controls">
+          <div class="segmented" role="group" aria-label="Hole range">
+            <button class="active" type="button" data-range="front">Front 9</button>
+            <button type="button" data-range="back">Back 9</button>
+            <button type="button" data-range="all">All</button>
+          </div>
+        </section>
+
+        <section class="scorecard" aria-label="Hole stats">
+          <div class="scorecard-header">
+            <span>Hole</span>
+            <span>Par</span>
+            <span>FIR</span>
+            <span>GIR</span>
+            <span>U/D</span>
+            <span>Putts</span>
+            <span>Score</span>
+          </div>
+          <div id="holesList"></div>
+        </section>
+
+        <section class="history-panel" aria-label="Saved rounds">
+          <div class="panel-title">
+            <h2>Saved Rounds</h2>
+            <button id="clearRoundsButton" type="button">Clear</button>
+          </div>
+          <div id="roundsList" class="rounds-list"></div>
+        </section>
+      </section>
+
+      <section class="page" data-page="yearly" aria-label="Yearly Stats">
+        <section class="summary-grid yearly-grid" aria-label="Yearly stat summary">
+          <article>
+            <span>Rounds</span>
+            <strong id="yearlyRounds">0</strong>
+            <small id="yearlyYear">This year</small>
+          </article>
+          <article>
+            <span>Greens in Regulation</span>
+            <strong id="yearlyGir">0%</strong>
+            <small id="yearlyGirCount">0/0</small>
+          </article>
+          <article>
+            <span>Fairways Hit</span>
+            <strong id="yearlyFairways">0%</strong>
+            <small id="yearlyFairwaysCount">0/0</small>
+          </article>
+          <article>
+            <span>Up &amp; Down</span>
+            <strong id="yearlyUpDown">0%</strong>
+            <small id="yearlyUpDownCount">0/0</small>
+          </article>
+          <article>
+            <span>Total Putts</span>
+            <strong id="yearlyPutts">0</strong>
+            <small id="yearlyPuttsAvg">0.0 avg</small>
+          </article>
+          <article>
+            <span>Avg Score</span>
+            <strong id="yearlyAvgScore">--</strong>
+            <small id="yearlyScoreMeta">18-hole pace</small>
+          </article>
+        </section>
+        <section class="benchmark-panel" aria-label="Handicap benchmark comparison">
+          <div class="panel-title">
+            <h2>Benchmark Comparison</h2>
+          </div>
+          <label class="benchmark-selector">
+            Compare To
+            <select id="benchmarkSelect">
+              <option value="20">20 HCP</option>
+              <option value="15">15 HCP</option>
+              <option value="10" selected>10 HCP</option>
+              <option value="5">5 HCP</option>
+              <option value="scratch">Scratch</option>
+              <option value="tour">PGA Tour</option>
+            </select>
+          </label>
+          <div id="benchmarkTable" class="benchmark-table"></div>
+          <p class="benchmark-note">Benchmarks are directional averages for comparison, not course-adjusted targets.</p>
+        </section>
+        <div class="management-panel">
+          <h2>Yearly Round Log</h2>
+          <div id="yearlyRoundsList" class="rounds-list"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="app.js?v=24"></script>
+  </body>
+</html>
